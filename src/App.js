@@ -1,23 +1,40 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import { Balance } from './components/Balance';
+import { IncomeExpense } from './components/IncomeExpense';
+import { PieChartSummary } from './components/PieChartSummary';
+import { TransactionList } from './components/TransactionList';
+import { AddTransaction } from './components/AddTransaction';
 
 function App() {
+  // For basic 2-page navigation
+  const [page, setPage] = useState('home');
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
+    <div className="container">
+      <h1>Expense Tracker</h1>
+      <div className="nav-buttons">
+        <button
+          className={page === 'home' ? 'active' : ''}
+          onClick={() => setPage('home')}
         >
-          Learn React
-        </a>
-      </header>
+          Home
+        </button>
+        <button
+          className={page === 'add' ? 'active' : ''}
+          onClick={() => setPage('add')}
+        >
+          Add Transaction
+        </button>
+      </div>
+      {page === 'home' && (
+        <>
+          <Balance />
+          <IncomeExpense />
+          <PieChartSummary />
+          <TransactionList />
+        </>
+      )}
+      {page === 'add' && <AddTransaction />}
     </div>
   );
 }
